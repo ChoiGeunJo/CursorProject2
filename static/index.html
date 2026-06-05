@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content="0; url=../index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>성과급 포털 | 직원 성과 조회</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📊</span>
+        <div>
+          <h1>성과급 포털</h1>
+          <p>직원 성과 · KPI 조회 시스템</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="dashboard">전사 현황</button>
+        <button class="nav-btn" data-tab="my">내 성과 조회</button>
+        <button class="nav-btn" data-tab="list">직원 목록</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 전사 현황 -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="hero">
+        <h2>2025 성과 평가 현황</h2>
+        <p>전사 KPI 달성도와 부서별 성과를 한눈에 확인하세요.</p>
+      </div>
+
+      <div class="stat-grid" id="summary-stats"></div>
+
+      <div class="chart-grid">
+        <div class="card">
+          <h3>부서별 인원</h3>
+          <canvas id="chart-dept-count"></canvas>
+        </div>
+        <div class="card">
+          <h3>성과 등급 분포</h3>
+          <canvas id="chart-grade"></canvas>
+        </div>
+        <div class="card card-wide">
+          <h3>부서별 KPI 달성도 평균</h3>
+          <canvas id="chart-dept-kpi"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 내 성과 조회 -->
+    <section id="tab-my" class="tab-panel">
+      <div class="search-box">
+        <h2>내 성과 조회</h2>
+        <p>사원번호 또는 이름을 입력하여 개인 성과를 확인하세요.</p>
+        <div class="search-row">
+          <input type="text" id="search-input" placeholder="예: E1001 또는 홍길동" />
+          <button id="search-btn" class="btn-primary">조회</button>
+        </div>
+        <p class="hint">예시: E1001, E1003, 신지민, 강아라</p>
+      </div>
+
+      <div id="my-result" class="my-result hidden">
+        <div class="profile-card" id="profile-card"></div>
+
+        <div class="compare-grid">
+          <div class="card">
+            <h3>나 vs 부서 평균</h3>
+            <canvas id="chart-compare-dept"></canvas>
+          </div>
+          <div class="card">
+            <h3>나 vs 전사 평균</h3>
+            <canvas id="chart-compare-company"></canvas>
+          </div>
+        </div>
+
+        <div class="metric-bars" id="metric-bars"></div>
+      </div>
+
+      <div id="my-empty" class="empty-state">
+        <span class="empty-icon">🔍</span>
+        <p>사원번호 또는 이름을 입력해 주세요.</p>
+      </div>
+
+      <div id="my-error" class="error-state hidden">
+        <span class="empty-icon">❌</span>
+        <p id="error-msg">사원을 찾을 수 없습니다.</p>
+      </div>
+    </section>
+
+    <!-- 직원 목록 -->
+    <section id="tab-list" class="tab-panel">
+      <div class="list-header">
+        <h2>직원 목록</h2>
+        <div class="filter-row">
+          <input type="text" id="list-search" placeholder="이름 또는 사원번호 검색" />
+          <select id="list-dept">
+            <option value="">전체 부서</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>사원번호</th>
+              <th>이름</th>
+              <th>직함</th>
+              <th>부서</th>
+              <th>KPI</th>
+              <th>프로젝트</th>
+              <th>MBO</th>
+              <th>역량</th>
+              <th>등급</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="employee-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 성과급 포털 · 내부 직원 전용</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
